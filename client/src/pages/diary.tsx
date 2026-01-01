@@ -50,16 +50,12 @@ export default function DiaryPage() {
     },
   ]);
 
-  const handleNewDiary = () => {
-    console.log('Navigate to new diary form');
-  };
-
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1 py-8 sm:py-12 bg-gradient-to-b from-background via-accent/5 to-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <DiaryList entries={mockEntries} onNewDiary={handleNewDiary} />
+          <DiaryList entries={mockEntries} />
         </div>
       </main>
       <Footer />

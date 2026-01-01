@@ -87,8 +87,6 @@ export default function DiaryDetailPage() {
       <main className="flex-1 bg-gradient-to-b from-background via-accent/5 to-background">
         <DiaryDetail 
           entry={entry}
-          onEdit={() => console.log('Edit diary')}
-          onDelete={() => console.log('Delete diary')}
         />
       </main>
       <Footer />

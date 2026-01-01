@@ -1,17 +1,15 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, ArrowLeft, Edit, Trash2, Heart } from "lucide-react";
+import { Calendar, ArrowLeft, Heart } from "lucide-react";
 import { Link } from "wouter";
 import { DiaryEntry } from "./DiaryCard";
 
 interface DiaryDetailProps {
   entry: DiaryEntry;
-  onEdit?: () => void;
-  onDelete?: () => void;
 }
 
-export default function DiaryDetail({ entry, onEdit, onDelete }: DiaryDetailProps) {
+export default function DiaryDetail({ entry }: DiaryDetailProps) {
   return (
     <div className="min-h-screen py-8">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
@@ -42,30 +40,6 @@ export default function DiaryDetail({ entry, onEdit, onDelete }: DiaryDetailProp
                     </Badge>
                   )}
                 </div>
-              </div>
-              <div className="flex gap-2">
-                <Button 
-                  variant="outline" 
-                  size="icon"
-                  onClick={() => {
-                    console.log('Edit diary clicked');
-                    onEdit?.();
-                  }}
-                  data-testid="button-edit"
-                >
-                  <Edit className="h-4 w-4" />
-                </Button>
-                <Button 
-                  variant="outline" 
-                  size="icon"
-                  onClick={() => {
-                    console.log('Delete diary clicked');
-                    onDelete?.();
-                  }}
-                  data-testid="button-delete"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
               </div>
             </div>
 
