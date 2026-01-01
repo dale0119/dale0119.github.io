@@ -11,7 +11,7 @@ function Router() {
     <Switch>
       <Route path="/" component={HomePage} />
       <Route path="/diary" component={DiaryPage} />
-      <Route path="/diary/:id" component={DiaryDetailPage} />
+      <Route path="/diary/:slug" component={DiaryDetailPage} />
       <Route component={NotFound} />
     </Switch>
   );

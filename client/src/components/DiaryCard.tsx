@@ -7,8 +7,10 @@ import { Link } from "wouter";
 export interface DiaryEntry {
   id: string;
   title: string;
+  slug: string;
   date: string;
   content: string;
+  excerpt?: string;
   mood?: string;
 }
 
@@ -17,9 +19,12 @@ interface DiaryCardProps {
 }
 
 export default function DiaryCard({ entry }: DiaryCardProps) {
-  const getPreview = (content: string) => {
-    const preview = content.slice(0, 120);
-    return preview.length < content.length ? preview + "..." : preview;
+  const getPreview = (entry: DiaryEntry) => {
+    if (entry.excerpt) {
+      return entry.excerpt;
+    }
+    const preview = entry.content.slice(0, 120);
+    return preview.length < entry.content.length ? preview + "..." : preview;
   };
 
   return (
@@ -46,7 +51,7 @@ export default function DiaryCard({ entry }: DiaryCardProps) {
       
       <CardContent>
         <p className="text-card-foreground leading-relaxed line-clamp-3" data-testid={`text-preview-${entry.id}`}>
-          {getPreview(entry.content)}
+          {getPreview(entry)}
         </p>
       </CardContent>
 
@@ -61,7 +66,7 @@ export default function DiaryCard({ entry }: DiaryCardProps) {
           <Heart className="h-4 w-4" />
           喜歡
         </Button>
-        <Link href={`/diary/${entry.id}`} data-testid={`link-read-${entry.id}`}>
+        <Link href={`/diary/${entry.slug}`} data-testid={`link-read-${entry.id}`}>
           <Button size="sm" variant="ghost" className="gap-2">
             閱讀全文
             <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />

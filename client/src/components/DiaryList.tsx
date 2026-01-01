@@ -16,7 +16,7 @@ export default function DiaryList({ entries }: DiaryListProps) {
     setSearchQuery(query);
     const filtered = entries.filter(entry => 
       entry.title.toLowerCase().includes(query.toLowerCase()) ||
-      entry.content.toLowerCase().includes(query.toLowerCase())
+      (entry.excerpt || entry.content).toLowerCase().includes(query.toLowerCase())
     );
     setFilteredEntries(filtered);
     console.log(`Searching for: ${query}, found ${filtered.length} results`);

@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Calendar, ArrowLeft, Heart } from "lucide-react";
 import { Link } from "wouter";
 import { DiaryEntry } from "./DiaryCard";
+import MarkdownContent from "./MarkdownContent";
 
 interface DiaryDetailProps {
   entry: DiaryEntry;
@@ -44,10 +45,8 @@ export default function DiaryDetail({ entry }: DiaryDetailProps) {
             </div>
 
             <div className="border-t pt-6">
-              <div className="prose prose-lg max-w-none">
-                <p className="text-card-foreground leading-relaxed whitespace-pre-wrap text-base sm:text-lg" data-testid="text-detail-content">
-                  {entry.content}
-                </p>
+              <div className="text-card-foreground text-base sm:text-lg" data-testid="text-detail-content">
+                <MarkdownContent content={entry.content} />
               </div>
             </div>
 
