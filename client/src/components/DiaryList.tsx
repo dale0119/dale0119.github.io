@@ -1,15 +1,14 @@
 import DiaryCard, { DiaryEntry } from "./DiaryCard";
 import { Button } from "@/components/ui/button";
-import { Plus, Search, Filter } from "lucide-react";
+import { Search, Filter } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 
 interface DiaryListProps {
   entries: DiaryEntry[];
-  onNewDiary?: () => void;
 }
 
-export default function DiaryList({ entries, onNewDiary }: DiaryListProps) {
+export default function DiaryList({ entries }: DiaryListProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [filteredEntries, setFilteredEntries] = useState(entries);
 
@@ -17,7 +16,7 @@ export default function DiaryList({ entries, onNewDiary }: DiaryListProps) {
     setSearchQuery(query);
     const filtered = entries.filter(entry => 
       entry.title.toLowerCase().includes(query.toLowerCase()) ||
-      entry.content.toLowerCase().includes(query.toLowerCase())
+      (entry.excerpt || entry.content).toLowerCase().includes(query.toLowerCase())
     );
     setFilteredEntries(filtered);
     console.log(`Searching for: ${query}, found ${filtered.length} results`);
@@ -25,23 +24,9 @@ export default function DiaryList({ entries, onNewDiary }: DiaryListProps) {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 flex-wrap">
-        <div>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold mb-2">我的日記</h2>
-          <p className="text-muted-foreground">記錄生活的每一個精彩瞬間</p>
-        </div>
-        <Button 
-          size="lg" 
-          className="gap-2 rounded-full"
-          onClick={() => {
-            console.log('New diary clicked');
-            onNewDiary?.();
-          }}
-          data-testid="button-new-diary"
-        >
-          <Plus className="h-5 w-5" />
-          寫新日記
-        </Button>
+      <div className="mb-6">
+        <h2 className="font-display text-3xl sm:text-4xl font-bold mb-2">我的日記</h2>
+        <p className="text-muted-foreground">記錄生活的每一個精彩瞬間</p>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-4">
@@ -72,14 +57,7 @@ export default function DiaryList({ entries, onNewDiary }: DiaryListProps) {
             <Search className="h-8 w-8 text-muted-foreground" />
           </div>
           <h3 className="font-display text-2xl font-semibold mb-2">找不到日記</h3>
-          <p className="text-muted-foreground mb-6">試試其他關鍵字，或者開始寫一篇新的日記吧！</p>
-          <Button onClick={() => {
-            console.log('New diary from empty state');
-            onNewDiary?.();
-          }} data-testid="button-new-diary-empty">
-            <Plus className="h-4 w-4 mr-2" />
-            寫新日記
-          </Button>
+          <p className="text-muted-foreground">試試其他關鍵字</p>
         </div>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
